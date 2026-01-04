@@ -144,3 +144,131 @@ body{
 .shape-preview__item:hover{
     transform: scale(1.1);
 }
+
+.shape-preview__item--circle{
+    clip-path: circle(50% at 50% 50%);
+}
+
+.shape-preview__item--hexagon{
+    clip-path: var(--shape-hexagon);
+}
+
+.shape-preview__item--star{
+    clip-path: var(--shape-star);
+}
+
+.shape-preview__item--polygon{
+    clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+}
+
+/*GALERIA*/
+.gallery{
+    padding: var(--space-xl) 0;
+}
+
+.gallery__grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: var(--space-lg);
+    margin-top: var(--space-lg);
+}
+
+/*CARDS DE ARTE*/
+.art-card{
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: all var(--transition-normal);
+    position: relative;
+    box-shadow: var(--shadow-soft);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.art-card:focus{
+    outline: 2px solid #4ecdc4;
+    outline-offset: 4px;
+}
+
+.art-card:hover{
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-strong);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.art-card__image-container{
+    position: relative;
+    height: 300px;
+    overflow: hidden;
+}
+
+.art-card__image{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--transition-slow);
+}
+
+.art-card:hover .art-card__image{
+    transform: scale(1.05);
+}
+
+.art-card__overlay{
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradien(to bottom, transparent 50%, rgba(0, 0, 0, 0.8) 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: var(--space-md);
+    opacity: 0;
+    transition: opacity var(--transition-normal);
+}
+
+.art-card:hover .art-card__overlay{
+    opacity: 1;
+}
+
+.art-card__title{
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+}
+
+.art-card__artist{
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+.art-card__info{
+    padding: var(--space-sm);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.3);
+}
+
+.art-card__shape-label{
+    font-size: 0.85rem;
+    opacity: 0.7;
+    font-weight: 500;
+}
+
+.art-card__button{
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transition-normal);
+}
+
+.art-card__button:hover{
+    background: #4ecdc4;
+    transform: rotate(90deg);
+}
