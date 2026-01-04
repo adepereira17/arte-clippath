@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta description="Galeria de arte interativa usando clip-path CSS">
+        <title>Galeria Forma & Espaço | Clip-path Interativo</title>
+        <link rel="stylesheet" href="css/reset.css">
+        <link rel="stylesheet" href="css/variables.css">
+        <link rel="stylesheet" href="css/style.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    </head>
+    <body>
+        <!--MODAL PARA OBRAS-->
+        <div class="modal" id="artModal" aria-hidden="true" aria-labelledby="modalTitle" aria-describedby="modalDesc">
+            <div class="modal__content">
+                <button class="modal__close" aria-label="Fechar modal">
+                    <i class="fas fa-times"></i>
+                </button>
+                <div class="modal__image-container">
+                    <img src="" alt="" class="modal__image" id="modalImage">
+                </div>
+                <div class="modal__info">
+                    <h2 class="modal__title" id="modalTitle">Título da Obra</h2>
+                    <p class="modal__artist" id="modalArtist">Artista</p>
+                    <p class="modal__year" id="modalYear">Ano</p>
+                    <p class="modal__description" id="modalDescription">Descrição da obra</p>
+                    <div class="modal__tech">
+                        <span class="tech-tag" id="modalTech">Técnica</span>
+                        <span class="size-tag" id="modalSize">Dimensões</span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal__overlay"></div>
+        </div>
+
+        <!--HEADER DA GALERIA-->
+        <header class="header">
+            <div class="container">
+                <h1 class="header__title">Forma & Espaço</h1>
+                <p class="header__subtitle">Galeria de arte digital com clip-path CSS</p>
+                <div class="header__instructions">
+                    <p><i class="fas fa-mouse-pointer"></i> Passe o mouse sobre as obras para ver as formas</p>
+                    <p><i class="fas fa-hand-point-up"></i> Clique para ver detalhes</p>
+                </div>
+            </div>
+        </header>
+
+        <!--CONTEÚDO PRINCIPAL-->
+        <main class="main">
+            <div class="container">
+                <!--SEÇÃO DE INTRODUÇÃO-->
+                <section class="intro">
+                    <h2 class="section-title">Explorando formas com CSS Clip-path</h2>
+                    <p class="intro__text">
+                        Cada obra nesta galeria utitiliza a propriedade <code>clip-path</code> do CSS para criar formar únicas.
+                        Interaja com as imagens para ver as transformações.
+                    </p>
+                    <div class="shape-preview">
+                        <div class="shape-preview__item shape-preview__item--circle"></div>
+                        <div class="shape-preview__item shape-preview__item--hexagon"></div>
+                        <div class="shape-preview__item shape-preview__item--star"></div>
+                        <div class="shape-preview__item shape-preview__item--polygon"></div>
+                    </div>
+                </section>
+
+                <!--GALERIA DE OBRAS-->
+                <section class="gallery" id="gallery">
+                    <h2 class="section-title visually-hidden">Galeria de Obras</h2>
+
+                    <div class="gallery__grid">
+                        <!--OBRA 1-->
+                        <article class="art-card" data-art-id="1" tabindex="0">
+                            <div class="art-card__image-container">
+                                <img src="images/obra-01.avif" alt="Arte abstrata colorida com pinceladas marcantes em amarelo, laranja, vermelho e verde, mostrando a textura da tinta sobre a tela." class="art-card__image">
+                                <div class="art-card__overlay">
+                                    <h3 class="art-card__overlay">Explosão de Texturas</h3>
+                                    <p class="art-card__artist">Marcello Viana</p>
+                                </div>
+                            </div>
+                            <div class="art-card__info">
+                                <span class="art-card__shape-label">Forma: Círculo</span>
+                                <button class="art-card__button" aria-label="Ver detalhes da obra Cromática">
+                                    <i class="fas fa-expand"></i>
+                                </button>
+                            </div>
+                        </article>
+
+                        <!--OBRA 2-->
+                        <article class="art-card" data-art-id="2" tabindex="0">
+                            <div class="art-card__image-container">
+                                <img src="images/obra-02.avif" alt="Cena pastoral clássica mostrando um pastor conduzindo um rebanho de ovelhas por uma estrada arborizada em uma vila rural antiga, com casas de campo ao fundo e luz solar filtrada pelas árvores." class="art-card__image">
+                                <div class="art-card__overlay">
+                                    <h3 class="art-card__title">A Passagem do Rebanho</h3>
+                                    <p class="art-card__artist">Benjamin Williams Leader</p>
+                                </div>
+                            </div>
+                            <div class="art-card__info">
+                                <span class="art-card__shape-label">Forma: Hexágono</span>
+                                <button class="art-card__button" aria-label="Ver detalhes da obra Campo">
+                                    <i class="fas fa-expand"></i>
+                                </button>
+                            </div>
+                        </article>
+
+                        <!--OBRA 3-->
+                        <article class="art-card" data-art-id="3" tabindex="0">
+                            <div class="art-card__image-container">
+                                <img src="images/obra-03.jpg" alt="Silhueta de um busto feminino composta inteiramente por flores amarelas e folhas verdes sobre um fundo claro. Uma arte botânica surrealista que mistura a forma humana com a natureza" class="art-card__image">
+                                <div class="art-card__overlay">
+                                    <h3 class="art-card__title">A Alma da Natureza</h3>
+                                    <p class="art-card__artist">Elena Solari</p>
+                                </div>
+                            </div>
+                            <div class="art-card__info">
+                                <span class="art-card__shape-label">Forma: Estrela</span>
+                                <button class="art-card__button" aria-label="Ver detalhes da obra">
+                                    <i class="fas fa-expand"></i>
+                                </button>
+                            </div>
+                        </article>
+
+                        <!--OBRA 4-->
+                        <article class="art-card" data-art-id="4" tabindex="0">
+                            <div class="art-card__image-container">
+                                <img src="images/obra-04.avif" alt="Pintura clássica de um arranjo floral exuberante em um vaso, com flores coloridas, insetos e pequenos animas sobre um fundo escuro. A obra destaca a beleza e a fragilidade da natureza com detalhes minunciosos." class="art-card__image">
+                                <div class="art-card__overlay">
+                                    <h3 class="art-card__title">O Banquete das Flores</h3>
+                                    <p class="art-card__artist">Jan Davidsz. de Heem</p>
+                                </div>
+                            </div>
+                            <div class="art-card__info">
+                                <span class="art-card__shape-label">Forma: Polígono</span>
+                                <button class="art-card__button" aria-label="Ver detalhes da obra">
+                                    <i class="fas fa-expand"></i>
+                                </button>
+                            </div>
+                        </article>
+
+                        <!--Obra 5-->
+                        <article class="art-card" data-art-id="5" tabindex="0">
+                            <div class="art-card__image-container">
+                                <img src="images/obra-05.avif" alt="Uma mão usando pulseiras elegantes retira um livro de uma prateleira organizada. A iluminação suave e os tons quentes da blusa de tricô transmitem uma sensação de conforto e intelectualidade." class="art-card__image">
+                                <div class="art-card__overlay">
+                                    <h3 class="art-card__title">A Escolha da Leitura</h3>
+                                    <p class="art-card__artist">Clarice Montenegro</p>
+                                </div>
+                            </div>
+                            <div class="art-card__info">
+                                <span class="art-card__shape-label">Forma: SVG Path</span>
+                                <button class="art-card__button" aria-label="Ver detalhes da obra">
+                                    <i class="fas fa-expand"></i>
+                                </button>
+                            </div>
+                        </article>
+
+                        <!--Obra 6-->
+                        <article class="art-card" data-art-id="6" tabindex="0">
+                            <div class="art-card__image-container">
+                                <img src="images/obra-06.avif" alt="Pincéis com tinta fresca em tons de vermelho e amarelo sobre uma tela pintada. Ao fundo, manchas de tintas coloridas e tubos de tinta desfocados completam a cena artítica." class="art-card__image">
+                                <div class="art-card__overlay">
+                                    <h3 class="art-card__title">O Início da Obra</h3>
+                                    <p class="art-card__artist">Lucas Arteiro</p>
+                                </div>
+                            </div>
+                            <div class="art-card__info">
+                                <span class="art-card__shape-label">Forma: Diamante</span>
+                                <button class="art-card__button" aria-label="Ver detalhes da obra">
+                                    <i class="fas fa-expand"></i>
+                                </button>
+                            </div>    
+                        </article>
+                    </div>
+                </section>
+
+                <!--SEÇÃO DE EXPLICAÇÃO TÉCNICA-->
+                <section class="explanation">
+                    <h2 class="section-title">Como o clip-path funciona</h2>
+                    <div class="explanation__content">
+                        <div class="explanation__code">
+                            <pre><code>
+                                /*EXEMPLO DE CLIP-PATH COM POLÍGONO*/
+                                .artwork{
+                                    clip-path: polygon(
+                                        50% 0%, /*Ponto 1: topo centro*/
+                                        100% 50%, /*Ponto 2: direita meio*/
+                                        50% 100%, /*Ponto 3: fundo centro*/
+                                        0% 50% /*Ponto 4: esquerda meio*/
+                                    );
+                                    transition: clip-path 0.4s ease;
+                                }
+
+                                /*NO HOVER, REVELAMOS A IMAGEM COMPLETA*/
+                                .artwork:hover{
+                                    clip-path: polygon(
+                                        0% 0%, /*Canto superior esquerdo*/
+                                        100% 0%, /*Canto superior direito*/
+                                        100% 100%, /*Canto inferior direito*/
+                                        0% 100% /*Canto inferior esquerdo*/
+                                    );
+                                }
+                            </code></pre>
+                        </div>
+                        <div class="explanation__text">
+                            <p>O <code>clip-path</code> cria uma região de recorte que define qual parte de um elemento é visível.</p>
+                            <p>Você pode usar várias funções:</p>
+                            <ul>
+                                <li><strong>circle()</strong>: para formar circulares</li>
+                                <li><strong>polygon()</strong>: para formas com múltiplos pontos</li>
+                                <li><strong>ellipse()</strong>: para elipses</li>
+                                <li><strong>path()</strong>: para formas complexas com sintaxe SVG.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!--FOOTER-->
+        <footer class="footer">
+            <div class="container">
+                <p>Projeto desenvolvido para o curso de <strong>Desenvolvimento Web</strong></p>
+                <p>Foco em propriedades avançadas de CSS: clip-path e animações</p>
+                <p class="footer_credits">Todas as imagens são do <a href="https://unsplash.com" target="_blank">Unsplash</a></p>
+            </div>
+        </footer>
+
+        <script src="js/script.js"></script>
+    </body>
+</html>
