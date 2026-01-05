@@ -272,3 +272,60 @@ body{
     background: #4ecdc4;
     transform: rotate(90deg);
 }
+
+/*OBRAS*/
+.art-card[data-art-id="1"] .art-card__image{
+    clip-path: circle(40% at 50% 50%);
+    transition: clip-path var(--transition-slow), transform var(--transition-slow);
+}
+
+.art-card[data-art-id="1"]:hover .art-card__image{
+    clip-path: circle(75% at 50% 50%);
+}
+
+.art-card[data-art-id="2"] .art-card__image{
+    clip-path: var(--shape-hexagon);
+    clip-path: polygon(50% 0%, 90% 20%, 90% 80%, 50% 100%, 10% 80%, 10% 20%);
+    transition: clip-path var(--transition-slow);
+}
+
+.art-card[data-art-id="2"]:hover .art-card__image{
+    clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+}
+
+.art-card[data-art-id="3"] .art-card__image{
+    clip-path: var(--shape-star);
+    transition: clip-path var(--transition-slow);
+}
+
+.art-card[data-art-id="3"]:hover .art-card__image{
+    clip-path: polygon(0% 15%, 15% 15%, 15% 0%, 85% 0%, 85% 15%, 100% 15%, 100% 85%, 85% 85%, 85% 100%, 15% 100%, 15% 85%, 0% 85%);
+}
+
+.art-card[data-art-id="4"] .art-card__image{
+    clip-path: polygon(20% 0%, 80% 0%, 100% 20%, 100% 80%, 80% 100%, 20% 100%, 0% 80%, 0% 20%);
+    transition: clip-path var(--transition-slow);
+}
+
+.art-card[data-art-id="4"]:hover .art-card__image{
+    clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+}
+
+.art-card[data-art-id="5"] .art-card__image {
+    /* Forma de coração estilizada */
+    clip-path: path('M12 4.419c-2.826-5.695-11.999-4.064-11.999 3.27 0 7.27 9.903 10.938 11.999 15.311 2.096-4.373 12-8.041 12-15.311 0-7.327-9.17-8.972-12-3.27z');
+    transition: clip-path var(--transition-slow);
+}
+
+.art-card[data-art-id="5"]:hover .art-card__image {
+    clip-path: path('M0 0 H 100 V 100 H 0 Z');
+}
+
+.art-card[data-art-id="6"] .art-card__image{
+    clip-path: var(--shape-diamond);
+    transition: clip-path var(--transition-slow);
+}
+
+.art-card[data-art-id="6"]:hover .art-card__image{
+    clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+}
