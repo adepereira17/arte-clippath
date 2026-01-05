@@ -178,44 +178,44 @@
 
                 <!--SEÇÃO DE EXPLICAÇÃO TÉCNICA-->
                 <section class="explanation">
-                    <h2 class="section-title">Como o clip-path funciona</h2>
-                    <div class="explanation__content">
-                        <div class="explanation__code">
-                            <pre><code>
-                                /*EXEMPLO DE CLIP-PATH COM POLÍGONO*/
-                                .artwork{
-                                    clip-path: polygon(
-                                        50% 0%, /*Ponto 1: topo centro*/
-                                        100% 50%, /*Ponto 2: direita meio*/
-                                        50% 100%, /*Ponto 3: fundo centro*/
-                                        0% 50% /*Ponto 4: esquerda meio*/
-                                    );
-                                    transition: clip-path 0.4s ease;
-                                }
+                <h2 class="section-title">Como o Clip-path Funciona</h2>
+                <div class="explanation__content">
+                    <div class="explanation__code">
+                        <pre><code>
+/* Exemplo de clip-path com polygon */
+.artwork {
+    clip-path: polygon(
+        50% 0%,    /* Ponto 1: topo centro */
+        100% 50%,  /* Ponto 2: direita meio */
+        50% 100%,  /* Ponto 3: fundo centro */
+        0% 50%     /* Ponto 4: esquerda meio */
+    );
+    transition: clip-path 0.4s ease;
+}
 
-                                /*NO HOVER, REVELAMOS A IMAGEM COMPLETA*/
-                                .artwork:hover{
-                                    clip-path: polygon(
-                                        0% 0%, /*Canto superior esquerdo*/
-                                        100% 0%, /*Canto superior direito*/
-                                        100% 100%, /*Canto inferior direito*/
-                                        0% 100% /*Canto inferior esquerdo*/
-                                    );
-                                }
-                            </code></pre>
-                        </div>
-                        <div class="explanation__text">
-                            <p>O <code>clip-path</code> cria uma região de recorte que define qual parte de um elemento é visível.</p>
-                            <p>Você pode usar várias funções:</p>
-                            <ul>
-                                <li><strong>circle()</strong>: para formar circulares</li>
-                                <li><strong>polygon()</strong>: para formas com múltiplos pontos</li>
-                                <li><strong>ellipse()</strong>: para elipses</li>
-                                <li><strong>path()</strong>: para formas complexas com sintaxe SVG.</li>
-                            </ul>
-                        </div>
+/* No hover, revelamos a imagem completa */
+.artwork:hover {
+    clip-path: polygon(
+        0% 0%,     /* Canto superior esquerdo */
+        100% 0%,   /* Canto superior direito */
+        100% 100%, /* Canto inferior direito */
+        0% 100%    /* Canto inferior esquerdo */
+    );
+}
+                        </code></pre>
                     </div>
-                </section>
+                    <div class="explanation__text">
+                        <p>O <code>clip-path</code> cria uma região de recorte que define qual parte de um elemento é visível.</p>
+                        <p>Você pode usar várias funções:</p>
+                        <ul>
+                            <li><strong>circle()</strong>: Para formas circulares</li>
+                            <li><strong>polygon()</strong>: Para formas com múltiplos pontos</li>
+                            <li><strong>ellipse()</strong>: Para elipses</li>
+                            <li><strong>path()</strong>: Para formas complexas com sintaxe SVG</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
             </div>
         </main>
 
