@@ -68,3 +68,38 @@ const modalSize = document.getElementById('modalSize');
 const closeButton = document.querySelector('.modal__close');
 const artCards = document.querySelectorAll('.art-card');
 const modalOverlay = document.querySelector('.modal__overlay');
+
+// FUNÇÃO PARA ABRIR O MODAL COM OS DADOS DA OBRA
+function openModal(artId){
+    const artData = artworksData[artId];
+
+    if(!artData) return;
+
+    modalImage.src = artData.image;
+    modalImage.alt = `Obra ${artData.title} de ${artData.artist}`;
+    modalTitle.textContent = artData.title;
+    modalArtist.textContent = artData.artist;
+    modalYear.textContent = artData.year;
+    modalDescription.textContent = artData.description;
+    modalTech.textContent = artData.technique;
+    modalSize.textContent = artData.dimensions;
+
+    modal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+
+    setTimeout(() => {
+        closeButton.focus();
+    }, 100);
+}
+
+// FUNÇÃO PARA FECHAR O MODAL
+function closeModal(){
+    modal.classList.remove('active');
+    document.body.style.overflow = 'auto';
+
+    if(lastFocusedElement){
+        lastFocusedElement.focus();
+    }
+}
+
+let lastFocusedElement = null;
