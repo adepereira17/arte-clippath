@@ -7,7 +7,7 @@ const artworksData = {
         description: "Pintura abstrata com texturas expressivas em tons vibrantes de amarelo, laranja e verde-azulado. A metade superior é dominada por um amarelo ensolarado com respingos vermelhos, enquanto a parte inferior apresenta camadas espessas de tinta verde e azul-petróleo. Há pinceladas verticais e relevos de tinta que sugerem movimento e energia.",
         technique: "Impasto e Action Painting",
         dimensions: "120 x 90 cm",
-        image: "./images/abra-01.avif"
+        image: "./images/obra-01.avif"
     },
     2: {
         title: "A Passagem do Rebanho",
@@ -103,3 +103,64 @@ function closeModal(){
 }
 
 let lastFocusedElement = null;
+
+// ADICIONA EVENT LISTENERS AOS CARDS
+artCards.forEach((card, index) => {
+    card.style.setProperty('--card-order', index);
+
+    const button = card.querySelector('.art-card__button');
+    const artId = card.getAttribute('data-art-id');
+
+    card.addEventListener('click', (e) => {
+        if(!e.target.closest('.art-card__button')){
+            lastFocusedElement = card;
+            openModal(artId);
+        }
+    });
+
+    button.addEventListener('click', (e) => {
+        e.stopPropagation();
+        lastFocusedElement = card;
+        openModal(artId);
+    });
+
+    card.addEventListener('keydown', (e) => {
+        if(e.key === 'Enter' || e.key === ' '){
+            e.preventDefault();
+            lastFocusedElement = card;
+            openModal(artId);
+        }
+    });
+});
+
+// EVENT LISTENERS PARA FECHAR O MODAL
+closeButton.addEventListener('click', closeModal);
+modalOverlay.addEventListener('click', closeModal);
+
+document.addEventListener('keydown', (e) => {
+    if(e.key === 'Escape' && modal.classList.contains('active')){
+        closeModal();
+    }
+
+    if(e.key === 'Tab' && modal.classList.contains('active')){
+        const focusableElements = modal.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+        const firstElement = focusableElements[0];
+        const lastElement = focusableElements[focusableElements.length - 1];
+
+        if(e.shiftKey){
+            if(document.activeElement === firstElement){
+                lastElement.focus();
+                e.preventDefault();
+            }
+        } else {
+            if(document.activeElement === lastElement){
+                firstElement.focus();
+                e.preventDefault();
+            }
+        }
+    }
+});
+
+modal.querySelector('.modal__content').addEventListener('click', (e) => {
+    e.stopPropagation();
+});
