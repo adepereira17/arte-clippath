@@ -164,3 +164,35 @@ document.addEventListener('keydown', (e) => {
 modal.querySelector('.modal__content').addEventListener('click', (e) => {
     e.stopPropagation();
 });
+
+// EFEITO DE DIGITAÇÃO NO SUBTÍTULO
+function typeWriterEffect(){
+    const subtitle = document.querySelector('.header__subtitle');
+    const text = subtitle.textContent;
+    subtitle.textContent = '';
+
+    let i = 0;
+    const typing = setInterval(() => {
+        if(i < text.length){
+            subtitle.textContent += text.charAt(i);
+            i++;
+        } else {
+            clearInterval(typing);
+        }
+    }, 50);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    document.body.classList.add('loaded');
+
+    console.log('Galeria Forma & Espaço carregada com sucesso!');
+    console.log(`${artCards.length} obras de arte carregadas`);
+    console.log('Clip-path aplicado em todas as obras')
+});
+
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+if(prefersReducedMotion.matches){
+    document.documentElement.style.setProperty('--transition-slow', '0.1s ease');
+    document.documentElement.style.setProperty('--transition-normal', '0.05s ease');
+}
